@@ -1,0 +1,23 @@
+/* Mengatur teks ke tengah dan font dasar */
+body {
+    font-family: sans-serif;
+    text-align: center;
+    margin-top: 100px;
+    background-color: #f0f0f0;
+}
+
+/* Mengatur tampilan tombol */
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Efek saat tombol dilewati mouse */
+button:hover {
+    background-color: #0056b3;
+}

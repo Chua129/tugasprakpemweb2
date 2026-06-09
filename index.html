@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Game Sederhana</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <h1>Game Tebak-Tebakan</h1>
+    <p>Klik tombol untuk mulai</p>
+    
+    <button onclick="myGame()">Mulai</button>
+
+    <script>
+        function myGame() {
+            let skor = 0;
+            let nyawa = 3; 
+            
+            let namaPemain = prompt("Siapa namamu?");
+            if (!namaPemain) namaPemain = "Player"; 
+            
+            alert("Halo " + namaPemain + "! Kamu punya " + nyawa + " nyawa.");
+
+            while (nyawa > 0) { 
+                let lanjut = confirm("Lanjutkan Bermain?");
+                
+                if (lanjut == true) {
+                    // Pertanyaan 1
+                    let quest1 = prompt("2 + 2 = ?");
+                    if (quest1 == 4) {
+                        alert("Benar!");
+                        skor += 50;
+                    } else {
+                        nyawa--; 
+                        alert("Salah! Sisa nyawa: " + nyawa);
+                        if (nyawa === 0) break; 
+                    }
+
+                    // Pertanyaan 2
+                    let quest2 = prompt("9 * 12 = ?");
+                    if (quest2 == 108) {
+                        alert("Benar lagi!");
+                        skor += 50;
+                        alert("Hebat, semua benar!");
+                        break; 
+                    } else {
+                        nyawa--; 
+                        alert("Salah! Sisa nyawa: " + nyawa);
+                        if (nyawa === 0) break;
+                    }
+                } else {
+                    alert("Kamu berhenti bermain.");
+                    break;
+                }
+            }
+
+            // Akhir Game
+            if (nyawa === 0) {
+                alert("Game Over! Nyawa habis.");
+            } else {
+                alert("Selamat " + namaPemain + ", kamu menang!");
+            }
+            alert("Skor Akhir: " + skor);
+        }
+    </script>
+
+</body>
+</html>
